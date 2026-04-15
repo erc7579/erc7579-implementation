@@ -35,8 +35,10 @@ contract ExecutionHelper {
         for (uint256 i; i < length; i++) {
             Execution calldata _exec = executions[i];
             bool success;
-            (success, result[i]) = _tryExecute(_exec.target, _exec.value, _exec.callData);
-            if (!success) emit TryExecuteUnsuccessful(i, result[i]);
+            bytes memory returnData;
+            (success, returnData) = _tryExecute(_exec.target, _exec.value, _exec.callData);
+            if (!success) emit TryExecuteUnsuccessful(i, returnData);
+            result[i] = abi.encode(success, returnData);
         }
     }
 
