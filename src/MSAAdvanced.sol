@@ -129,8 +129,10 @@ contract MSAAdvanced is
             }
             // TODO: implement event emission for tryExecute singleCall
             else if (execType == EXECTYPE_TRY) {
-                (success, returnData[0]) = _tryExecute(target, value, callData);
-                if (!success) emit TryExecuteUnsuccessful(0, returnData[0]);
+                bytes memory innerResult;
+                (success, innerResult) = _tryExecute(target, value, callData);
+                if (!success) emit TryExecuteUnsuccessful(0, innerResult);
+                returnData[0] = abi.encode(success, innerResult);
             } else {
                 revert UnsupportedExecType(execType);
             }
